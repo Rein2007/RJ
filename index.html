@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Book Interaktif — Tradisi Bugis Bone & Mamuju</title>
+
+  <!-- Bootstrap 5 (CSS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#00a8b5;
+      --accent:#06b6d4;
+      --bg:#f6fbfc;
+      --card:#ffffff;
+      --muted:#6c757d;
+    }
+    body{
+      background: linear-gradient(180deg,#e8fbfc 0%, var(--bg) 100%);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #0f172a;
+    }
+    .hero{
+      background: linear-gradient(90deg,var(--brand), var(--accent));
+      color: white;
+      padding: 36px 0;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 6px 30px rgba(3, 201, 192, .12);
+    }
+    .card-ebook{
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 8px 22px rgba(16,24,40,0.06);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card-ebook:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(16,24,40,0.10); }
+    .btn-brand{ background:var(--brand); color:white; border:none; }
+    .section-title{ font-weight:700; color:#063241; }
+    .muted-small{ color:var(--muted); font-size:0.95rem; }
+    .chip{ background: rgba(0,168,181,0.08); color:var(--brand); padding:6px 10px; border-radius:999px; font-weight:600; }
+    .hidden{ display:none; }
+    .breadcrumb-custom a{ color:var(--brand); text-decoration:none; }
+    .content-area{ min-height: 340px; }
+    .toc-list button{ text-align:left; }
+    /* reading mode */
+    .read-area{ background: #fff; padding:24px; border-radius:12px; box-shadow:0 12px 30px rgba(3, 201, 192, .06); }
+    .fade-in{ animation: fadeIn .36s ease both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to { opacity:1; transform:none; } }
+    footer{ padding:28px 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <h1 class="mb-1">E-Book Interaktif</h1>
+          <div class="muted-small">Digitalisasi Tradisi <strong>Bugis Bone</strong> & <strong>Mamuju</strong> — pelestarian budaya lintas daerah</div>
+        </div>
+        <div class="text-end">
+          <span class="chip">PKM-PM • 2025</span>
+          <div class="muted-small mt-1">Diusulkan oleh: Rein Juan Tandililing & Andi Nurrizqah Hamdana</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container my-5">
+    <!-- Breadcrumb -->
+    <nav id="breadcrumbWrap" class="mb-3" style="--bs-breadcrumb-divider: '>';">
+      <ol class="breadcrumb breadcrumb-custom">
+        <li class="breadcrumb-item"><a href="#" onclick="showPage('home');return false">Beranda</a></li>
+        <li id="bc-level" class="breadcrumb-item active" aria-current="page">Daftar Materi</li>
+      </ol>
+    </nav>
+
+    <section id="home" class="page fade-in">
+      <div class="row align-items-center mb-4">
+        <div class="col-lg-8">
+          <h4 class="section-title">Daftar Materi Adat</h4>
+          <p class="muted-small">Klik salah satu judul untuk membuka halaman penjelasan. Di dalam tiap halaman terdapat submenu (Upacara, Bahasa, Pelestarian, dll.).</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button class="btn btn-outline-secondary me-2" onclick="showPage('proposal')"><i class="bi bi-file-earmark-text"></i> Lihat Proposal</button>
+          <button class="btn btn-brand" onclick="toggleReadMode()"><i class="bi bi-book"></i> Mode Baca</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card Bugis -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-ebook p-4 h-100">
+            <div class="d-flex align-items-start gap-3">
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Adat Bugis Bone</h5>
+                <p class="muted-small">Ringkasan: bahasa, upacara, serta pelestarian tradisi — fokus pada penggunaan Bahasa Bugis dan tradisi lokal.</p>
+                <div class="mt-3">
+                  <button class="btn btn-brand btn-sm me-2" onclick="openCulture('bugis')"><i class="bi bi-folder2-open"></i> Buka</button>
+                  <button class="btn btn-outline-secondary btn-sm" onclick="openQuick('bugis')"><i class="bi bi-eye"></i> Pratinjau</button>
+                </div>
+              </div>
+              <div>
+                <i class="bi bi-people-fill" style="font-size:36px;color:var(--brand);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Mamuju -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-ebook p-4 h-100">
+            <div class="d-flex align-items-start gap-3">
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Adat Mamuju</h5>
+                <p class="muted-small">Ringkasan: ragam adat di Mamuju, termasuk upacara sakral seperti Mappandassasi dan pelestarian tradisi.</p>
+                <div class="mt-3">
+                  <button class="btn btn-brand btn-sm me-2" onclick="openCulture('mamuju')"><i class="bi bi-folder2-open"></i> Buka</button>
+                  <button class="btn btn-outline-secondary btn-sm" onclick="openQuick('mamuju')"><i class="bi bi-eye"></i> Pratinjau</button>
+                </div>
+              </div>
+              <div>
+                <i class="bi bi-journal-richtext" style="font-size:36px;color:var(--brand);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Proposal/Info -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-ebook p-4 h-100">
+            <div class="d-flex align-items-start gap-3">
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Tentang E-Book & Proposal</h5>
+                <p class="muted-small">Isi proposal PKM: latar belakang, rumusan masalah, tujuan, luaran, manfaat, metode pelaksanaan, dan daftar pustaka.</p>
+                <div class="mt-3">
+                  <button class="btn btn-brand btn-sm me-2" onclick="showPage('proposal')"><i class="bi bi-file-text"></i> Buka Proposal</button>
+                  <button class="btn btn-outline-secondary btn-sm" onclick="downloadText()"><i class="bi bi-download"></i> Unduh Ringkasan</button>
+                </div>
+              </div>
+              <div>
+                <i class="bi bi-gear" style="font-size:36px;color:var(--brand);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- quick preview modal area -->
+      <div id="previewArea" class="mt-5 hidden">
+        <div class="read-area">
+          <h5 id="previewTitle"></h5>
+          <p id="previewText" class="muted-small"></p>
+          <div class="text-end">
+            <button class="btn btn-outline-secondary btn-sm" onclick="closePreview()">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CULTURE PAGE TEMPLATE (BUGIS / MAMUJU) -->
+    <section id="culturePage" class="page hidden fade-in">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h4 id="cultureTitle" class="section-title"></h4>
+          <div id="cultureDesc" class="muted-small"></div>
+        </div>
+        <div>
+          <button class="btn btn-outline-secondary me-2" onclick="showPage('home')"><i class="bi bi-arrow-left"></i> Kembali</button>
+          <button class="btn btn-brand" onclick="toggleReadMode()"><i class="bi bi-book"></i> Mode Baca</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card p-3 card-ebook">
+            <h6 class="mb-3">Daftar Submateri</h6>
+            <div id="toc" class="list-group toc-list"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div id="contentArea" class="content-area card p-4 card-ebook">
+            <div id="contentInner" class="fade-in">
+              <h5 class="mb-1" id="contentTitle">Pilih submateri di sebelah kiri</h5>
+              <p id="contentText" class="muted-small">Misal: Upacara adat, Bahasa, Pelestarian, Metode pelaksanaan program, dst.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSAL / INFO PAGE -->
+    <section id="proposal" class="page hidden fade-in">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h4 class="section-title">Ringkasan Proposal</h4>
+          <div class="muted-small">"E-Book Interaktif sebagai Media Digitalisasi Tradisi Bugis Bone dan Mamuju untuk Pelestarian Budaya Lintas Daerah"</div>
+        </div>
+        <div>
+          <button class="btn btn-outline-secondary" onclick="showPage('home')"><i class="bi bi-arrow-left"></i> Kembali</button>
+        </div>
+      </div>
+
+      <div class="card p-4 card-ebook">
+        <div class="row">
+          <div class="col-lg-8">
+            <h5>Latar Belakang (singkat)</h5>
+            <p class="muted-small">Indonesia kaya budaya. Generasi muda lebih tertarik budaya asing; penggunaan Bahasa Bugis menurun di Bone, dan ritual Mappandesasi di Mamuju mulai jarang. Digitalisasi budaya lewat e-book interaktif diusulkan sebagai solusi untuk mendokumentasikan dan merevitalisasi tradisi.</p>
+
+            <h5>Rumusan Masalah</h5>
+            <ul class="muted-small">
+              <li>Bagaimana pemahaman generasi muda terhadap tradisi Bugis Bone dan Mamuju di era digital?</li>
+              <li>Bagaimana efektivitas E-book interaktif sebagai media pembelajaran lintas daerah?</li>
+              <li>Apa peran e-book interaktif mendukung digitalisasi budaya dan pelestarian tradisi?</li>
+            </ul>
+
+            <h5>Tujuan & Luaran</h5>
+            <p class="muted-small"><strong>Tujuan:</strong> Analisis pemahaman Generasi Z, evaluasi efektivitas e-book, identifikasi peran strategis e-book.</p>
+            <p class="muted-small"><strong>Luaran:</strong> Produk e-book interaktif, peningkatan literasi budaya, kontribusi bagi pelestarian budaya lokal.</p>
+          </div>
+
+          <div class="col-lg-4">
+            <h6>Manfaat Program</h6>
+            <ul class="muted-small">
+              <li>Meningkatkan minat Gen Z terhadap budaya lokal.</li>
+              <li>Menyediakan media pembelajaran digital interaktif.</li>
+              <li>Dokumentasi budaya lintas daerah untuk pendidikan dan kebijakan.</li>
+            </ul>
+
+            <h6 class="mt-3">Metode Singkat</h6>
+            <p class="muted-small">Pra-pelaksanaan: identifikasi & pengumpulan data. Pelaksanaan: pembuatan e-book, sosialisasi, implementasi. Pasca: evaluasi, perbaikan, publikasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 text-center">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>© 2025 — E-Book Interaktif • Rein Juan Tandililing & Andi Nurrizqah Hamdana</div>
+          <div class="muted-small">Sumber ringkasan: proposal INOTEK (K2).docx</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application JavaScript (all interactivity) -->
+  <script>
+    /**************************************************************************
+     * Data konten — diambil & diringkas dari file INOTEK (K2).docx (proposal)
+     * Struktur: kultur -> submateri -> teks
+     **************************************************************************/
+    const EBOOK = {
+      bugis: {
+        title: "Adat Bugis Bone",
+        desc: "Ringkasan tentang adat dan tradisi Bugis Bone: bahasa, upacara, serta pelestarian tradisi.",
+        toc: [
+          { id: 'upacara', title: 'Upacara', text:
+            `Upacara adat Bugis Bone mencakup tradisi seperti Mappalili, Maccera Tasi, dan pesta adat lainnya. Upacara sering melambangkan rasa syukur, peneguhan nama, dan kebersamaan komunitas.`},
+          { id: 'bahasa', title: 'Bahasa', text:
+            `Bahasa Bugis merupakan identitas budaya yang digunakan dalam kegiatan adat—terutama sastra lisan, petuah, dan pantun adat. Penggunaan bahasa ini menurun di kalangan generasi muda.`},
+          { id: 'pelestarian', title: 'Pelestarian', text:
+            `Pelestarian dilakukan melalui pendidikan budaya, festival, dokumentasi audio/visual, dan program yang melibatkan sekolah serta komunitas muda untuk menjaga kelangsungan tradisi.`},
+          { id: 'metode', title: 'Metode Pelaksanaan', text:
+            `Langkah: identifikasi kebutuhan, pengumpulan data (wawancara & observasi), perancangan e-book (teks, gambar, audio, video), sosialisasi, uji coba, dan implementasi di sekolah/komunitas.`}
+        ]
+      },
+
+      mamuju: {
+        title: "Adat Mamuju",
+        desc: "Pengertian dan ragam adat di Mamuju, termasuk upacara sakral seperti Mappandassasi.",
+        toc: [
+          { id: 'upacara', title: 'Upacara (Mappandassasi)', text:
+            `Mappandassasi adalah ritual sakral Mamuju yang menandai rasa syukur dan harapan keselamatan. Praktik ini mulai jarang dilakukan sehingga perlu didokumentasikan dan direvitalisasi.`},
+          { id: 'bahasa', title: 'Bahasa Daerah', text:
+            `Bahasa Mamuju menjadi bagian penting identitas lokal; pemanfaatannya dalam upacara adat harus dilestarikan, termasuk melalui rekaman audio dan pembelajaran digital.`},
+          { id: 'pelestarian', title: 'Pelestarian', text:
+            `Pelestarian dilakukan dengan dokumentasi tradisi, festival budaya, keterlibatan generasi muda, dan media digital untuk menjangkau audiens lebih luas.`},
+          { id: 'implementasi', title: 'Implementasi Program', text:
+            `Sosialisasi e-book di sekolah, pelatihan bagi guru dan pemuda, pembuatan konten multimedia, serta evaluasi melalui survei dan diskusi kelompok.`}
+        ]
+      }
+    };
+
+    // Utility: show page by id and manage breadcrumb
+    function showPage(id) {
+      // hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      // show selected
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+
+      // update breadcrumb text
+      const bc = document.getElementById('bc-level');
+      if (id === 'home') bc.innerText = 'Daftar Materi';
+      else if (id === 'proposal') bc.innerText = 'Ringkasan Proposal';
+      else if (id === 'culturePage') {
+        // handled by openCulture
+      }
+      // scroll top of main
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Open culture page (bugis or mamuju)
+    function openCulture(key) {
+      const data = EBOOK[key];
+      if (!data) return;
+      // set title & desc
+      document.getElementById('cultureTitle').innerText = data.title;
+      document.getElementById('cultureDesc').innerText = data.desc;
+
+      // fill TOC
+      const toc = document.getElementById('toc');
+      toc.innerHTML = '';
+      data.toc.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'list-group-item list-group-item-action';
+        btn.innerText = item.title;
+        btn.onclick = () => showContent(key, item.id);
+        toc.appendChild(btn);
+      });
+
+      // save current context
+      window.currentCulture = key;
+      // breadcrumb
+      document.getElementById('bc-level').innerHTML = `<a href="#" onclick="showPage('home');return false">Daftar Materi</a> &nbsp;> &nbsp; ${data.title}`;
+      // show culture page
+      showPage('culturePage');
+      // clear content area
+      document.getElementById('contentTitle').innerText = 'Pilih submateri di sebelah kiri';
+      document.getElementById('contentText').innerText = 'Misal: Upacara adat, Bahasa, Pelestarian, Metode pelaksanaan program, dst.';
+    }
+
+    // Show content for submateri
+    function showContent(key, subId) {
+      const data = EBOOK[key];
+      const item = data.toc.find(t=>t.id===subId);
+      if (!item) return;
+      // set content
+      document.getElementById('contentTitle').innerText = item.title;
+      document.getElementById('contentText').innerText = item.text;
+      // update breadcrumb
+      document.getElementById('bc-level').innerHTML =
+        `<a href="#" onclick="showPage('home');return false">Daftar Materi</a> &nbsp;> &nbsp; <a href="#" onclick="openCulture('${key}');return false">${data.title}</a> &nbsp;> &nbsp; ${item.title}`;
+      // smooth scroll to content
+      const area = document.getElementById('contentArea');
+      area.scrollIntoView({behavior: 'smooth'});
+    }
+
+    // Quick preview (from home)
+    function openQuick(key) {
+      const d = EBOOK[key];
+      document.getElementById('previewTitle').innerText = d.title;
+      // join first two subtexts as preview
+      const preview = d.toc.slice(0,2).map(s => `• ${s.title}: ${s.text}`).join('\n\n');
+      document.getElementById('previewText').innerText = preview;
+      document.getElementById('previewArea').classList.remove('hidden');
+      document.getElementById('previewArea').scrollIntoView({behavior:'smooth'});
+    }
+
+    function closePreview() {
+      document.getElementById('previewArea').classList.add('hidden');
+    }
+
+    // Download ringkasan text as .txt
+    function downloadText() {
+      const lines = [];
+      lines.push("E-Book Interaktif: Tradisi Bugis Bone & Mamuju — Ringkasan Proposal\n");
+      lines.push("Latar Belakang: Indonesia kaya budaya. Generasi muda cenderung ke budaya asing. Digitalisasi budaya diperlukan.\n");
+      lines.push("Tujuan: Analisis, evaluasi, identifikasi peran e-book.\n");
+      lines.push("Luaran: Produk e-book interaktif, peningkatan literasi budaya, kontribusi pelestarian.\n");
+      lines.push("Konten singkat per wilayah:\n");
+      for (const k of Object.keys(EBOOK)){
+        lines.push(`-- ${EBOOK[k].title} --`);
+        EBOOK[k].toc.forEach(s => {
+          lines.push(`${s.title}: ${s.text}\n`);
+        });
+      }
+      const blob = new Blob([lines.join("\n")], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ringkasan_ebook_interaktif.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Toggle reading mode (simple UI tweak)
+    let readMode = false;
+    function toggleReadMode() {
+      readMode = !readMode;
+      if (readMode) {
+        document.body.style.background = '#f5f5f8';
+        document.querySelectorAll('.card-ebook').forEach(c => c.style.boxShadow = 'none');
+        alert('Mode baca aktif — fokus pada teks. Klik OK untuk melanjutkan.');
+      } else {
+        document.body.style.background = 'linear-gradient(180deg,#e8fbfc 0%, var(--bg) 100%)';
+        document.querySelectorAll('.card-ebook').forEach(c => c.style.boxShadow = '');
+      }
+    }
+
+    // init: show home
+    showPage('home');
+
+    /***************************
+     * Accessibility: keyboard nav
+     ***************************/
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { // escape = home
+        showPage('home');
+      }
+    });
+
+  </script>
+</body>
+</html>
